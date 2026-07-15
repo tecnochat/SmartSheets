@@ -1,0 +1,19 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+# Instalar dependencias
+COPY backend/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copiar código del backend
+COPY backend/ .
+
+# Crear directorio para datos persistentes
+RUN mkdir -p /app/data/sheets
+
+# Exponer puerto
+EXPOSE 8000
+
+# Comando — Railway inyecta $PORT; fallback 8000 para desarrollo local
+CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
